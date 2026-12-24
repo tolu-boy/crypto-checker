@@ -1,34 +1,18 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Crypto Checker
 
-## Getting Started
+Search cryptocurrencies and NFT collections by name or symbol. Select a result to view its USD price and market cap rank, or an NFT collection's floor price and network. Data comes from [CoinGecko](https://www.coingecko.com/).
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 22 or newer and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The initial searches are Bitcoin and Ape. Search for Ethereum and select ETH to check the coin detail view. Open the NFT tab and select a collection to check its floor price. Missing prices appear as unavailable.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Production
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Run `npm run build` followed by `npm start`. Use a Next.js host with API route support. The server requests CoinGecko data through `/api/market` and allows caching for one minute in the browser. Public API requests can be rate limited. Optionally set `COINGECKO_DEMO_API_KEY` in .env.local or the server environment and restart. Keep the key private.

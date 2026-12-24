@@ -1,10 +1,3 @@
-import {
-  AppstoreOutlined,
-  SettingOutlined,
-  DollarCircleOutlined,
-  RedoOutlined,
-  UserOutlined,
-} from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { Menu } from "antd";
 import React, { useState } from "react";
@@ -18,22 +11,20 @@ const items: MenuProps["items"] = [
 
   {
     label: (
-      <Link href="/">
+      <Link legacyBehavior href="/">
         <a>Cryptocurrencies</a>
       </Link>
     ),
     key: "crypto",
-    icon: <DollarCircleOutlined />,
   },
 
   {
     label: (
-      <Link href="/nft">
+      <Link legacyBehavior href="/nft">
         <a>NFT</a>
       </Link>
     ),
     key: "nft",
-    icon: <RedoOutlined />,
   },
 
   {
@@ -47,13 +38,11 @@ const items: MenuProps["items"] = [
       </a>
     ),
     key: "Linkedin",
-    icon: <UserOutlined />,
   },
 
   {
     label: "Products",
     key: "products",
-    icon: <AppstoreOutlined />,
   },
 ];
 
