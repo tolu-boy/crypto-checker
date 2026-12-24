@@ -4,7 +4,7 @@ Search cryptocurrencies and NFT collections by name or symbol. Select a result t
 
 ## Run locally
 
-Use Node.js 22 or newer and npm.
+Use Node.js 26.x and npm.
 
 ```sh
 npm ci
